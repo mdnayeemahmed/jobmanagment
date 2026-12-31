@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "564673005144",
+    "project_id": "jobmanagement-4e25f",
+    "storage_bucket": "jobmanagement-4e25f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:564673005144:android:197c4041bafbd9afc42c2d",
+        "android_client_info": {
+          "package_name": "com.example.jobmanagment"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCsHkLY0W-_CETL2p8HxsJGx_LQE_aPxSg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "jobmanagment-firebase-tests",
+  "private": true,
+  "scripts": {
+    "test": "node --test rules.test.js",
+    "seed": "node seed.js",
+    "setup-live": "node setup_live.js",
+    "grant-admin": "node grant_admin.js"
+  },
+  "dependencies": {
+    "firebase": "^13.5.1",
+    "firebase-admin": "^14.7.0"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0"
+  }
+}

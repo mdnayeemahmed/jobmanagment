@@ -1,0 +1,400 @@
+{
+  "@@locale": "en",
+  "appTitle": "Job Management",
+  "retry": "Try again",
+  "refresh": "Refresh",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "edit": "Edit",
+  "add": "Add",
+  "all": "All",
+  "any": "Any",
+  "clear": "Clear",
+  "open": "Open",
+  "allow": "Allow",
+  "save": "Save job",
+  "unsave": "Remove from saved",
+  "saveChanges": "Save changes",
+  "notSet": "Not set",
+  "download": "Download",
+  "replace": "Replace",
+  "status": "Status",
+  "language": "Language",
+  "logout": "Log out",
+  "logoutMessage": "Your reminders on this device will be cancelled.",
+  "administrator": "Administrator",
+  "navJobs": "Jobs",
+  "navSaved": "Saved",
+  "navApplications": "Applications",
+  "navProfile": "Profile",
+  "navDashboard": "Dashboard",
+  "navApplicants": "Applicants",
+  "navAccount": "Account",
+  "loginTitle": "Welcome back",
+  "loginSubtitle": "Log in to find jobs or manage your postings.",
+  "login": "Log in",
+  "email": "Email",
+  "password": "Password",
+  "confirmPassword": "Confirm password",
+  "forgotPassword": "Forgot password?",
+  "noAccount": "New here? Create an account",
+  "haveAccount": "Already have an account? Log in",
+  "registerTitle": "Create your account",
+  "registerSubtitle": "Apply for jobs and track every application.",
+  "register": "Create account",
+  "fullName": "Full name",
+  "resetTitle": "Reset your password",
+  "resetSubtitle": "We will email you a link to choose a new password.",
+  "sendResetLink": "Send reset link",
+  "resetSent": "If that address has an account, a reset link is on its way.",
+  "verifyTitle": "Verify your email",
+  "verifySubtitle": "We sent a link to {email}. Open it, then come back here.",
+  "@verifySubtitle": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "verifiedContinue": "I have verified my email",
+  "resendEmail": "Send the email again",
+  "verificationSent": "Verification email sent.",
+  "stillUnverified": "Your email is not verified yet.",
+  "findJobs": "Find jobs",
+  "searchHint": "Title, company or keyword",
+  "filters": "Filters",
+  "applyFilters": "Show jobs",
+  "city": "City",
+  "cityHint": "For example Dhaka",
+  "category": "Category",
+  "jobType": "Job type",
+  "minSalary": "Minimum salary (BDT per month)",
+  "noJobs": "No open jobs match your search.",
+  "expired": "Expired",
+  "salaryRange": "BDT {min} - {max} per month",
+  "@salaryRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "deadlineAt": "Deadline: {date}",
+  "@deadlineAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "opensAt": "Opens: {date}",
+  "@opensAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "vacancyCount": "{count, plural, =1{1 vacancy} other{{count} vacancies}}",
+  "@vacancyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "jobDetails": "Job details",
+  "description": "Description",
+  "requirements": "Requirements",
+  "qualifications": "Qualifications",
+  "qualificationsHint": "BSc in CSE, 2022",
+  "experience": "Experience",
+  "applyNow": "Apply now",
+  "alreadyApplied": "You have applied",
+  "applicationsClosed": "Applications closed",
+  "notOpenYet": "Not open yet",
+  "savedJobs": "Saved jobs",
+  "noSavedJobs": "Jobs you save appear here.",
+  "jobSaved": "Job saved. We will remind you before the deadline.",
+  "jobSavedNoReminders": "Job saved. Reminders are off.",
+  "turnOn": "Turn on",
+  "jobUnavailable": "This job is no longer available",
+  "remindDeadline": "Remind me before the deadline",
+  "myCvs": "My CVs",
+  "uploadCv": "Upload CV",
+  "uploading": "Uploading...",
+  "cvRules": "PDF or DOCX, up to 5 MB. Only you can see this list.",
+  "noCvs": "Upload a CV to apply for jobs.",
+  "cvMeta": "Version {version}, {size} KB",
+  "@cvMeta": {
+    "placeholders": {
+      "version": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "cvUploaded": "CV uploaded.",
+  "cvDeleted": "CV deleted.",
+  "cvDownloaded": "CV saved to your device.",
+  "deleteCvTitle": "Delete this CV?",
+  "deleteCvMessage": "Applications you already sent keep their own copy.",
+  "applyForJob": "Apply",
+  "chooseCv": "Choose a CV",
+  "cvFrozen": "A copy of this file is sent. Later changes to your CV do not affect it.",
+  "coverLetter": "Cover letter",
+  "coverLetterOptional": "Cover letter (optional)",
+  "submitApplication": "Submit application",
+  "applicationSent": "Application sent",
+  "applicationSentMessage": "Your application for {job} was submitted.",
+  "@applicationSentMessage": {
+    "placeholders": {
+      "job": {
+        "type": "String"
+      }
+    }
+  },
+  "viewApplications": "View my applications",
+  "myApplications": "My applications",
+  "noApplications": "You have not applied for any jobs yet.",
+  "appliedAt": "Applied {date}",
+  "@appliedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetails": "Application",
+  "submittedCv": "Submitted CV, version {version}",
+  "@submittedCv": {
+    "placeholders": {
+      "version": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "viewJob": "View job",
+  "interview": "Interview",
+  "interviewCancelled": "Interview cancelled",
+  "joinMeeting": "Join meeting",
+  "openLink": "Open this link?",
+  "profileCompletion": "Profile {percent} complete",
+  "@profileCompletion": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "skills": "Skills",
+  "workExperience": "Work experience",
+  "workExperienceHint": "Developer, Acme, 2021-2024",
+  "certifications": "Certifications",
+  "phone": "Phone",
+  "editProfile": "Edit profile",
+  "changePhoto": "Change photo",
+  "profileSaved": "Profile saved.",
+  "reminderSettings": "Reminders",
+  "enableReminders": "Reminders on this device",
+  "enableRemindersHint": "Before saved job deadlines and interviews",
+  "inexactWarning": "Reminders may arrive a little late. Allow exact alarms to fix this.",
+  "openSettings": "Settings",
+  "scheduledReminders": "Scheduled",
+  "noScheduledReminders": "No reminders are scheduled.",
+  "kindDeadline72h": "72 hours before a deadline",
+  "kindDeadline24h": "24 hours before a deadline",
+  "kindDeadline1h": "1 hour before a deadline",
+  "kindInterview24h": "24 hours before an interview",
+  "kindInterview30m": "30 minutes before an interview",
+  "reminderChannelName": "Reminders",
+  "reminderChannelDescription": "Job deadlines and interviews",
+  "reminderDeadlineTitle": "Application deadline",
+  "reminderInterviewTitle": "Upcoming interview",
+  "reminderDeadlineBody": "{job} closes {when}",
+  "@reminderDeadlineBody": {
+    "placeholders": {
+      "job": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderInterviewBody": "{job}: {when}",
+  "@reminderInterviewBody": {
+    "placeholders": {
+      "job": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "publishedJobs": "Published jobs",
+  "openJobs": "Open jobs",
+  "applications": "Applications",
+  "shortlisted": "Shortlisted",
+  "reports": "Reports",
+  "applicationsByStatus": "Applications by status",
+  "manageJobs": "Manage jobs",
+  "createJob": "Create job",
+  "editJob": "Edit job",
+  "noAdminJobs": "No jobs here yet.",
+  "jobTitle": "Job title",
+  "company": "Company",
+  "salaryFrom": "Salary from (BDT)",
+  "salaryTo": "Salary to (BDT)",
+  "vacancies": "Vacancies",
+  "openingDate": "Opening date",
+  "deadline": "Deadline",
+  "publish": "Publish",
+  "saveDraft": "Save as draft",
+  "closeJob": "Close",
+  "archive": "Archive",
+  "jobUpdated": "Job saved.",
+  "changeJobStatusMessage": "Change {job} to {status}?",
+  "@changeJobStatusMessage": {
+    "placeholders": {
+      "job": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "noApplicants": "No applicants here yet.",
+  "applicantDetails": "Applicant",
+  "updateStatus": "Update status",
+  "updateStatusMessage": "Change {name} to {status}? The applicant will see this.",
+  "@updateStatusMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationUpdated": "Application updated.",
+  "scheduleInterview": "Schedule interview",
+  "reschedule": "Reschedule",
+  "cancelInterview": "Cancel interview",
+  "cancelInterviewMessage": "The application goes back to Shortlisted.",
+  "interviewTime": "Date and time",
+  "interviewLocation": "Location",
+  "meetingLink": "Meeting link",
+  "instructions": "Instructions",
+  "saveInterview": "Save interview",
+  "interviewSaved": "Interview scheduled.",
+  "typeFullTime": "Full time",
+  "typePartTime": "Part time",
+  "typeContract": "Contract",
+  "typeInternship": "Internship",
+  "typeRemote": "Remote",
+  "catEngineering": "Engineering",
+  "catDesign": "Design",
+  "catMarketing": "Marketing",
+  "catFinance": "Finance",
+  "catSales": "Sales",
+  "catHumanResources": "Human resources",
+  "catEducation": "Education",
+  "catHealthcare": "Healthcare",
+  "catOther": "Other",
+  "statusDraft": "Draft",
+  "statusPublished": "Published",
+  "statusClosed": "Closed",
+  "statusArchived": "Archived",
+  "appSubmitted": "Submitted",
+  "appUnderReview": "Under review",
+  "appShortlisted": "Shortlisted",
+  "appInterviewScheduled": "Interview scheduled",
+  "appSelected": "Selected",
+  "appRejected": "Rejected",
+  "errRequired": "This field is required.",
+  "errEmailInvalid": "Enter a valid email address.",
+  "errPasswordMin": "Use at least 8 characters.",
+  "errPasswordNotMatch": "The passwords do not match.",
+  "errPhoneInvalid": "Enter a valid phone number.",
+  "errNumberMin": "Enter {min} or more.",
+  "@errNumberMin": {
+    "placeholders": {
+      "min": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "errLinkInvalid": "Use a link that starts with https://",
+  "errNetwork": "No connection. Check your internet and try again.",
+  "errPermission": "You do not have access to this.",
+  "errNotFound": "This is no longer available.",
+  "errUnknown": "Something went wrong. Try again.",
+  "errInvalidCredentials": "The email or password is incorrect.",
+  "errEmailInUse": "An account with this email already exists.",
+  "errQuotaReached": "The service has reached its daily limit. Try again tomorrow.",
+  "errTooManyRequests": "Too many attempts. Wait a moment and try again.",
+  "errUserDisabled": "This account has been disabled.",
+  "errSessionExpired": "Your session has expired. Log in again.",
+  "errInvalidInput": "Fill in every required field correctly.",
+  "errJobClosed": "This job no longer accepts applications.",
+  "errAlreadyApplied": "You have already applied for this job.",
+  "errEmailNotVerified": "Verify your email before applying.",
+  "errCvRequired": "Choose a CV first.",
+  "errCvType": "Choose a PDF or DOCX file.",
+  "errCvTooLarge": "The file is larger than 5 MB.",
+  "errCvEmpty": "The file is empty.",
+  "errImageTooLarge": "This photo is too large. Choose another one.",
+  "errInterviewInPast": "Choose an interview time in the future.",
+  "errInterviewPlace": "Add a location or a meeting link.",
+  "errDeadlineInPast": "Choose a deadline in the future before publishing.",
+  "errDeadlineBeforeOpening": "The deadline must be after the opening date.",
+  "errNotificationsDenied": "Notifications are blocked for this app.",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "hello": "Hello, {name}",
+  "@hello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeHeadline": "Take the next step",
+  "dashboardHeadline": "Your hiring at a glance",
+  "daysLeft": "{count, plural, =1{1 day left} other{{count} days left}}",
+  "@daysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "hoursLeft": "{count, plural, =1{1 hour left} other{{count} hours left}}",
+  "@hoursLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "closingSoon": "Closes within the hour",
+  "progress": "Your progress",
+  "decision": "Decision",
+  "pipeline": "Hiring pipeline",
+  "seeAll": "See all"
+}

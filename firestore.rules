@@ -1,0 +1,240 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ---------------------------------------------------------------- helpers
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    // Trusted custom claim, set only through the Admin SDK (grant_admin.js).
+    function isAdmin() { return signedIn() && request.auth.token.get('admin', false) == true; }
+    function isJobSeeker() { return signedIn() && !isAdmin(); }
+    // Test accounts carry a mark that only the project owner can set.
+    function hasVerifiedEmail() {
+      return request.auth.token.get('email_verified', false) == true
+        || request.auth.token.get('testAccount', false) == true;
+    }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function isText(v, max) { return v is string && v.size() > 0 && v.size() <= max; }
+    function isOptionalText(v, max) { return v is string && v.size() <= max; }
+    function isTextList(v) { return v is list && v.size() <= 50; }
+
+    // ------------------------------------------------------------------ files
+    // CV files are split into at most 8 parts of 640 KB: 5 MB in total.
+    function validPart(part, d) {
+      return part.matches('[0-7]')
+        && d.keys().hasOnly(['data', 'count'])
+        && d.data is bytes && d.data.size() > 0 && d.data.size() <= 640 * 1024
+        && d.count is int && d.count >= 1 && d.count <= 8
+        && int(part) < d.count;
+    }
+
+    // The job seeker's private CV library. Admins never read it.
+    match /resume_files/{userId}/files/{fileId}/parts/{part} {
+      allow read, delete: if signedIn() && uid() == userId;
+      allow create: if isJobSeeker() && uid() == userId
+        && fileId.matches('.*[.](pdf|docx)')
+        && validPart(part, request.resource.data);
+    }
+
+    // The exact CV sent with an application. It can be replaced only until the
+    // application exists; then it is frozen.
+    match /application_cvs/{applicationId}/parts/{part} {
+      function application() { return /databases/$(database)/documents/applications/$(applicationId); }
+      allow read: if ownsPair(applicationId)
+        || (isAdmin() && get(application()).data.postedBy == uid());
+      allow create, update: if isJobSeeker() && ownsPair(applicationId) && !exists(application())
+        && validPart(part, request.resource.data);
+      allow delete: if ownsPair(applicationId) && !exists(application());
+    }
+
+    // ------------------------------------------------------------------ users
+    // A small photo kept inside the profile, so no paid file storage is needed.
+    function validPhoto(v) {
+      return v is string && v.size() <= 350000 && (v == '' || v.matches('data:image/.*'));
+    }
+
+    function validProfile(d) {
+      return d.keys().hasOnly(['name', 'email', 'phone', 'role', 'profileImage', 'qualifications',
+                               'skills', 'experience', 'certifications', 'createdAt', 'updatedAt'])
+        && d.keys().hasAll(['name', 'email', 'role', 'createdAt'])
+        && isText(d.name, 100)
+        && isOptionalText(d.get('phone', ''), 30)
+        && validPhoto(d.get('profileImage', ''))
+        && isTextList(d.get('qualifications', []))
+        && isTextList(d.get('skills', []))
+        && isTextList(d.get('experience', []))
+        && isTextList(d.get('certifications', []));
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn() && uid() == userId;
+      allow create: if signedIn() && uid() == userId
+        && validProfile(request.resource.data)
+        && request.resource.data.role == 'job_seeker'
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.createdAt == request.time;
+      allow update: if signedIn() && uid() == userId
+        && validProfile(request.resource.data)
+        && !changed().hasAny(['role', 'email', 'createdAt']);
+      allow delete: if false;
+    }
+
+    // ------------------------------------------------------------------- jobs
+    function validJob(d) {
+      return d.keys().hasOnly(['title', 'company', 'description', 'requirements', 'qualifications',
+                               'experience', 'salaryMin', 'salaryMax', 'location', 'locationKey',
+                               'category', 'jobType', 'vacancies', 'openingDate', 'deadline', 'status',
+                               'postedBy', 'keywords', 'createdAt', 'updatedAt'])
+        && isText(d.title, 120)
+        && isText(d.company, 120)
+        && isText(d.description, 10000)
+        && isOptionalText(d.requirements, 10000)
+        && isOptionalText(d.qualifications, 5000)
+        && isOptionalText(d.experience, 1000)
+        && d.salaryMin is number && d.salaryMin >= 0
+        && d.salaryMax is number && d.salaryMax >= d.salaryMin
+        && isText(d.location, 120)
+        && d.locationKey == d.location.lower()
+        && isText(d.category, 60)
+        && d.jobType in ['full_time', 'part_time', 'contract', 'internship', 'remote']
+        && d.vacancies is int && d.vacancies > 0
+        && d.openingDate is timestamp && d.deadline is timestamp
+        && d.deadline > d.openingDate
+        && d.status in ['draft', 'published', 'closed', 'archived']
+        && d.keywords is list
+        && d.updatedAt == request.time;
+    }
+
+    match /jobs/{jobId} {
+      allow get: if signedIn()
+        && (resource.data.status != 'draft' || (isAdmin() && resource.data.postedBy == uid()));
+      allow list: if signedIn()
+        && (resource.data.status == 'published' || (isAdmin() && resource.data.postedBy == uid()));
+      allow create: if isAdmin()
+        && validJob(request.resource.data)
+        && request.resource.data.postedBy == uid()
+        && request.resource.data.createdAt == request.time;
+      allow update: if isAdmin()
+        && resource.data.postedBy == uid()
+        && validJob(request.resource.data)
+        && !changed().hasAny(['postedBy', 'createdAt']);
+      allow delete: if false; // archive instead, so applications keep their job
+    }
+
+    // ----------------------------------------------------------- applications
+    function ownsPair(id) { return signedIn() && id.matches('.*_' + uid()); }
+
+    function validApplication(id, d) {
+      let job = get(/databases/$(database)/documents/jobs/$(d.jobId)).data;
+      return d.keys().hasOnly(['jobId', 'userId', 'postedBy', 'jobTitle', 'company', 'applicant',
+                               'coverLetter', 'cvPath', 'cvFileName', 'cvVersion', 'status',
+                               'appliedAt', 'updatedAt'])
+        && d.userId == uid()
+        && id == d.jobId + '_' + uid()
+        && d.status == 'submitted'
+        && d.appliedAt == request.time
+        && d.updatedAt == request.time
+        && d.cvPath == 'application_cvs/' + id
+        && exists(/databases/$(database)/documents/application_cvs/$(id)/parts/0)
+        && isText(d.cvFileName, 255)
+        && d.cvVersion is int && d.cvVersion > 0
+        && isOptionalText(d.coverLetter, 5000)
+        && d.applicant is map
+        && d.applicant.email == request.auth.token.email
+        && isText(d.applicant.name, 100)
+        && job.status == 'published'
+        && job.openingDate <= request.time
+        && request.time < job.deadline
+        && d.postedBy == job.postedBy
+        && d.jobTitle == job.title
+        && d.company == job.company;
+    }
+
+    match /applications/{applicationId} {
+      // Lets an owner check "have I applied?" before the document exists.
+      allow get: if (resource == null && ownsPair(applicationId))
+        || (resource != null && signedIn()
+            && (resource.data.userId == uid() || (isAdmin() && resource.data.postedBy == uid())));
+      allow list: if signedIn()
+        && (resource.data.userId == uid() || (isAdmin() && resource.data.postedBy == uid()));
+      // The deterministic ID makes a second submission an update, which is denied.
+      allow create: if isJobSeeker()
+        && hasVerifiedEmail()
+        && validApplication(applicationId, request.resource.data);
+      allow update: if isAdmin()
+        && resource.data.postedBy == uid()
+        && changed().hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status in ['submitted', 'under_review', 'shortlisted',
+                                            'interview_scheduled', 'selected', 'rejected']
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // ---------------------------------------------------------------- resumes
+    function validResume(id, d) {
+      return d.keys().hasOnly(['userId', 'fileName', 'storagePath', 'version', 'sizeBytes', 'uploadedAt'])
+        && d.userId == uid()
+        && isText(d.fileName, 255)
+        && d.storagePath.matches('resume_files/' + uid() + '/files/' + id + '_v[0-9]+[.](pdf|docx)')
+        && d.version is int && d.version > 0
+        && d.sizeBytes is int && d.sizeBytes > 0 && d.sizeBytes <= 5 * 1024 * 1024
+        && d.uploadedAt == request.time;
+    }
+
+    match /resumes/{resumeId} {
+      allow read, delete: if signedIn() && resource.data.userId == uid();
+      allow create: if isJobSeeker() && validResume(resumeId, request.resource.data);
+      allow update: if signedIn() && resource.data.userId == uid()
+        && validResume(resumeId, request.resource.data)
+        && request.resource.data.version == resource.data.version + 1;
+    }
+
+    // -------------------------------------------------------------- savedJobs
+    match /savedJobs/{savedId} {
+      allow get: if (resource == null && signedIn() && savedId.matches(uid() + '_.*'))
+        || (resource != null && signedIn() && resource.data.userId == uid());
+      allow list: if signedIn() && resource.data.userId == uid();
+      allow create: if isJobSeeker()
+        && request.resource.data.keys().hasOnly(['userId', 'jobId', 'reminderEnabled', 'savedAt'])
+        && request.resource.data.userId == uid()
+        && savedId == uid() + '_' + request.resource.data.jobId
+        && request.resource.data.reminderEnabled is bool
+        && request.resource.data.savedAt == request.time;
+      allow update: if signedIn() && resource.data.userId == uid()
+        && changed().hasOnly(['reminderEnabled'])
+        && request.resource.data.reminderEnabled is bool;
+      allow delete: if signedIn() && (resource == null || resource.data.userId == uid());
+    }
+
+    // ------------------------------------------------------------- interviews
+    // One current interview per application: interviewId == applicationId.
+    function validInterview(id, d) {
+      let app = getAfter(/databases/$(database)/documents/applications/$(id)).data;
+      return d.keys().hasOnly(['applicationId', 'jobId', 'userId', 'postedBy', 'jobTitle', 'company',
+                               'scheduledAt', 'location', 'meetingLink', 'instructions', 'status',
+                               'updatedAt'])
+        && d.applicationId == id
+        && app.postedBy == uid()
+        && d.postedBy == uid()
+        && d.userId == app.userId
+        && d.jobId == app.jobId
+        && d.scheduledAt is timestamp
+        && isOptionalText(d.location, 300)
+        && isOptionalText(d.meetingLink, 2048)
+        && (d.location.size() > 0 || d.meetingLink.matches('https://.*'))
+        && isOptionalText(d.instructions, 5000)
+        && d.status in ['scheduled', 'cancelled']
+        && d.updatedAt == request.time;
+    }
+
+    match /interviews/{interviewId} {
+      allow get: if (resource == null && (ownsPair(interviewId) || isAdmin()))
+        || (resource != null && signedIn()
+            && (resource.data.userId == uid() || (isAdmin() && resource.data.postedBy == uid())));
+      allow list: if signedIn()
+        && (resource.data.userId == uid() || (isAdmin() && resource.data.postedBy == uid()));
+      allow create, update: if isAdmin() && validInterview(interviewId, request.resource.data);
+      allow delete: if false;
+    }
+  }
+}
